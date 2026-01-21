@@ -1,0 +1,49 @@
+# ============================================
+# Example Configuration Template
+# ============================================
+# This file shows the structure of configuration files
+# Copy this to application-dev.yml or application-prod.yml
+# and update with your actual values
+#
+# NOTE: This file should NOT contain real credentials
+# Use environment variables for sensitive values in production
+
+spring:
+  # MySQL Database Configuration
+  datasource:
+    url: jdbc:mysql://${DB_HOST:127.0.0.1}:${DB_PORT:3306}/${DB_NAME:order_platform}?createDatabaseIfNotExist=true&useSSL=false&serverTimezone=UTC
+    username: ${DB_USER:root}
+    password: ${DB_PASSWORD:your_password_here}  # Set via environment variable
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  
+  # MongoDB Configuration
+  data:
+    mongodb:
+      uri: ${MONGODB_URI:mongodb://localhost:27017/order_platform}  # Set via environment variable
+      auto-index-creation: true
+  
+  # JPA Configuration
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQLDialect
+        format_sql: true
+  
+  # Flyway Configuration
+  flyway:
+    enabled: true
+    baseline-on-migrate: true
+    locations: classpath:db/migration
+
+# Server Configuration
+server:
+  port: ${SERVER_PORT:8080}
+
+# Logging Configuration
+logging:
+  level:
+    root: INFO
+    com.mohsindev.springbootenterprisepatterns: DEBUG

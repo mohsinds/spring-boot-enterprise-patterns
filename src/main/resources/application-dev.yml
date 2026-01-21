@@ -1,0 +1,37 @@
+# ============================================
+# Development Profile Configuration
+# ============================================
+# This file contains development-specific settings
+# Use this profile for local development
+#
+# To activate: Set SPRING_PROFILES_ACTIVE=dev or use --spring.profiles.active=dev
+
+spring:
+  # MySQL Database Configuration
+  datasource:
+    url: jdbc:mysql://${DB_HOST:127.0.0.1}:${DB_PORT:3306}/${DB_NAME:order_platform}?createDatabaseIfNotExist=true&useSSL=false&serverTimezone=UTC
+    username: ${DB_USER:root}
+    password: ${DB_PASSWORD:final1947!}  # Local development password - file is gitignored
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  
+  # MongoDB Configuration
+  data:
+    mongodb:
+      uri: ${MONGODB_URI:mongodb://localhost:27071/order_platform}
+      auto-index-creation: true
+  
+  # Development-specific JPA settings
+  jpa:
+    show-sql: true  # Show SQL in development
+    properties:
+      hibernate:
+        format_sql: true
+
+# Logging configuration for development
+logging:
+  level:
+    root: INFO
+    com.mohsindev.springbootenterprisepatterns: DEBUG
+    org.springframework.web: DEBUG
+    org.hibernate.SQL: DEBUG
+    org.hibernate.type.descriptor.sql.BasicBinder: TRACE

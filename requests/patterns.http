@@ -1,0 +1,197 @@
+### ============================================
+### Design Patterns API - Complete Request Collection
+### ============================================
+### Base URL: http://localhost:8080
+### All endpoints follow RESTful conventions
+### ============================================
+
+### Meta Information
+GET http://localhost:8080/meta.json
+
+### Swagger UI (open in browser)
+# http://localhost:8080/swagger-ui.html
+
+### ============================================
+### Strategy Pattern - Payment Processing
+### ============================================
+
+### Strategy - Process Payment (Credit Card)
+POST http://localhost:8080/api/patterns/strategy/process
+Content-Type: application/json
+
+{
+  "paymentMethod": "CREDIT_CARD",
+  "amount": 120.50,
+  "cardNumber": "4111111111111111",
+  "cardHolderName": "Mohsin Rasheed",
+  "expiryDate": "12/28",
+  "cvv": "123"
+}
+
+### Strategy - Process Payment (PayPal)
+POST http://localhost:8080/api/patterns/strategy/process
+Content-Type: application/json
+
+{
+  "paymentMethod": "PAYPAL",
+  "amount": 50.00,
+  "email": "test@example.com"
+}
+
+### Strategy - Process Payment (Bank Transfer)
+POST http://localhost:8080/api/patterns/strategy/process
+Content-Type: application/json
+
+{
+  "paymentMethod": "BANK_TRANSFER",
+  "amount": 1000.00,
+  "accountNumber": "1234567890",
+  "routingNumber": "987654321",
+  "bankName": "Example Bank"
+}
+
+### Strategy - Get Available Payment Methods
+GET http://localhost:8080/api/patterns/strategy/methods
+
+### Strategy - Health Check
+GET http://localhost:8080/api/patterns/strategy/health
+
+### ============================================
+### Singleton Pattern
+### ============================================
+
+### Singleton - Demo
+GET http://localhost:8080/api/patterns/singleton/demo
+
+### Singleton - Test
+GET http://localhost:8080/api/patterns/singleton/test
+
+### ============================================
+### Factory Method Pattern
+### ============================================
+
+### Factory Method - Demo
+GET http://localhost:8080/api/patterns/factory-method/demo
+
+### Factory Method - Test
+GET http://localhost:8080/api/patterns/factory-method/test
+
+### ============================================
+### Abstract Factory Pattern
+### ============================================
+
+### Abstract Factory - Demo
+GET http://localhost:8080/api/patterns/abstract-factory/demo
+
+### Abstract Factory - Test
+GET http://localhost:8080/api/patterns/abstract-factory/test
+
+### ============================================
+### Builder Pattern
+### ============================================
+
+### Builder - Demo
+GET http://localhost:8080/api/patterns/builder/demo
+
+### Builder - Test
+GET http://localhost:8080/api/patterns/builder/test
+
+### ============================================
+### Adapter Pattern
+### ============================================
+
+### Adapter - Demo
+GET http://localhost:8080/api/patterns/adapter/demo
+
+### Adapter - Test
+GET http://localhost:8080/api/patterns/adapter/test
+
+### ============================================
+### Command Pattern
+### ============================================
+
+### Command - Demo
+GET http://localhost:8080/api/patterns/command/demo
+
+### Command - Test
+GET http://localhost:8080/api/patterns/command/test
+
+### ============================================
+### Decorator Pattern
+### ============================================
+
+### Decorator - Demo
+GET http://localhost:8080/api/patterns/decorator/demo
+
+### Decorator - Test
+GET http://localhost:8080/api/patterns/decorator/test
+
+### ============================================
+### Observer Pattern
+### ============================================
+
+### Observer - Demo
+GET http://localhost:8080/api/patterns/observer/demo
+
+### Observer - Test
+GET http://localhost:8080/api/patterns/observer/test
+
+### ============================================
+### Chain of Responsibility Pattern
+### ============================================
+
+### Chain of Responsibility - Demo
+GET http://localhost:8080/api/patterns/chain-of-responsibility/demo
+
+### Chain of Responsibility - Test
+GET http://localhost:8080/api/patterns/chain-of-responsibility/test
+
+### ============================================
+### State Pattern
+### ============================================
+
+### State - Demo
+GET http://localhost:8080/api/patterns/state/demo
+
+### State - Test
+GET http://localhost:8080/api/patterns/state/test
+
+### ============================================
+### Mediator Pattern
+### ============================================
+
+### Mediator - Demo
+GET http://localhost:8080/api/patterns/mediator/demo
+
+### Mediator - Test
+GET http://localhost:8080/api/patterns/mediator/test
+
+### ============================================
+### Repository Pattern
+### ============================================
+
+### Repository - Demo
+GET http://localhost:8080/api/patterns/repository/demo
+
+### Repository - Test
+GET http://localhost:8080/api/patterns/repository/test
+
+### ============================================
+### Prototype Pattern
+### ============================================
+
+### Prototype - Demo
+GET http://localhost:8080/api/patterns/prototype/demo
+
+### Prototype - Test
+GET http://localhost:8080/api/patterns/prototype/test
+
+### ============================================
+### Facade Pattern
+### ============================================
+
+### Facade - Demo
+GET http://localhost:8080/api/patterns/facade/demo
+
+### Facade - Test
+GET http://localhost:8080/api/patterns/facade/test

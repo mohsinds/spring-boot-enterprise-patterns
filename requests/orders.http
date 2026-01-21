@@ -1,0 +1,69 @@
+### Multi-Tenant Order & Audit Platform API Requests
+
+### 1. Get OAuth2 Token (Authorization Code Flow)
+### First, you need to authenticate and get a token
+### Visit: http://localhost:8080/oauth2/authorize?client_id=order-client&response_type=code&scope=orders:read orders:write&redirect_uri=http://127.0.0.1:8080/login/oauth2/code/order-client
+
+### 2. Create Order
+POST http://localhost:8080/api/v1/orders
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "items": [
+    {
+      "sku": "SKU001",
+      "quantity": 2,
+      "price": 10.50
+    },
+    {
+      "sku": "SKU002",
+      "quantity": 1,
+      "price": 25.00
+    }
+  ]
+}
+
+### 3. Get Order by ID
+GET http://localhost:8080/api/v1/orders/1
+Authorization: Bearer {{access_token}}
+
+### 4. Update Order
+PUT http://localhost:8080/api/v1/orders/1
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "status": "CONFIRMED",
+  "items": [
+    {
+      "sku": "SKU001",
+      "quantity": 3,
+      "price": 10.50
+    }
+  ]
+}
+
+### 5. Search Orders by Status
+GET http://localhost:8080/api/v1/orders?status=PENDING
+Authorization: Bearer {{access_token}}
+
+### 6. Search Orders by Date Range
+GET http://localhost:8080/api/v1/orders?from=2024-01-01T00:00:00&to=2024-12-31T23:59:59
+Authorization: Bearer {{access_token}}
+
+### 7. Get All Orders
+GET http://localhost:8080/api/v1/orders
+Authorization: Bearer {{access_token}}
+
+### 8. Get Audit Events for Order
+GET http://localhost:8080/api/v1/audit?entityType=ORDER&entityId=1
+Authorization: Bearer {{access_token}}
+
+### 9. Get Order Snapshots
+GET http://localhost:8080/api/v1/orders/1/snapshots
+Authorization: Bearer {{access_token}}
+
+### 10. Get Auth Events for User
+GET http://localhost:8080/api/v1/auth/events?userId=1
+Authorization: Bearer {{access_token}}

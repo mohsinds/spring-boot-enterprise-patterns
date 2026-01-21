@@ -1,0 +1,57 @@
+# ============================================
+# Production Profile Configuration
+# ============================================
+# This file contains production-specific settings
+# IMPORTANT: Set all environment variables before deployment
+#
+# To activate: Set SPRING_PROFILES_ACTIVE=prod
+
+spring:
+  # MySQL Database Configuration
+  # All values must be provided via environment variables in production
+  datasource:
+    url: jdbc:mysql://${DB_HOST}:${DB_PORT:3306}/${DB_NAME}?useSSL=true&serverTimezone=UTC&allowPublicKeyRetrieval=false
+    username: ${DB_USER}
+    password: ${DB_PASSWORD}  # MUST be set via environment variable
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    hikari:
+      maximum-pool-size: 20
+      minimum-idle: 5
+      connection-timeout: 30000
+      idle-timeout: 600000
+      max-lifetime: 1800000
+  
+  # MongoDB Configuration
+  data:
+    mongodb:
+      uri: ${MONGODB_URI}  # MUST be set via environment variable
+      auto-index-creation: false  # Disabled in production
+  
+  # Production-specific JPA settings
+  jpa:
+    show-sql: false  # Never show SQL in production
+    properties:
+      hibernate:
+        format_sql: false
+
+# Logging configuration for production
+logging:
+  level:
+    root: WARN
+    com.mohsindev.springbootenterprisepatterns: INFO
+    org.springframework: WARN
+    org.hibernate: WARN
+  file:
+    name: ${LOG_FILE_PATH:/var/log/spring-boot-enterprise-patterns/application.log}
+  pattern:
+    file: "%d{yyyy-MM-dd HH:mm:ss} - %msg%n"
+
+# Actuator endpoints (production)
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: when-authorized

@@ -1,0 +1,7 @@
+/Users/mohsin/Projects/Java/spring-boot-enterprise-patterns/src/test/java/com/mohsindev/springbootenterprisepatterns/SpringBootEnterprisePatternsApplicationTests.java
+/Users/mohsin/Projects/Java/spring-boot-enterprise-patterns/src/test/java/com/mohsindev/springbootenterprisepatterns/adapters/security/JwtTokenClaimsAdapterTest.java
+/Users/mohsin/Projects/Java/spring-boot-enterprise-patterns/src/test/java/com/mohsindev/springbootenterprisepatterns/application/OrderServiceTest.java
+/Users/mohsin/Projects/Java/spring-boot-enterprise-patterns/src/test/java/com/mohsindev/springbootenterprisepatterns/patterns/PatternsTestSuite.java
+/Users/mohsin/Projects/Java/spring-boot-enterprise-patterns/src/test/java/com/mohsindev/springbootenterprisepatterns/service/strategy/PaymentContextTest.java
+/Users/mohsin/Projects/Java/spring-boot-enterprise-patterns/src/test/java/com/mohsindev/springbootenterprisepatterns/services/command/CommandInvokerTest.java
+/Users/mohsin/Projects/Java/spring-boot-enterprise-patterns/src/test/java/com/mohsindev/springbootenterprisepatterns/services/factorymethod/OrderValidatorFactoryTest.java

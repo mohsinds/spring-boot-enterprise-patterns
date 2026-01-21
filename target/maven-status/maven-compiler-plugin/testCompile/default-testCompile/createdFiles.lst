@@ -1,0 +1,4 @@
+com/mohsindev/springbootenterprisepatterns/SpringBootEnterprisePatternsApplicationTests.class
+com/mohsindev/springbootenterprisepatterns/patterns/PatternsTestSuite.class
+com/mohsindev/springbootenterprisepatterns/service/strategy/PaymentContextTest.class
+com/mohsindev/springbootenterprisepatterns/adapters/security/JwtTokenClaimsAdapterTest.class

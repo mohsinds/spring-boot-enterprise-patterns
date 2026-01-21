@@ -1,0 +1,40 @@
+spring:
+  application:
+    name: spring-boot-enterprise-patterns
+  
+  # Profile-specific configuration
+  profiles:
+    active: ${SPRING_PROFILES_ACTIVE:dev}
+  
+  # Internationalization (i18n) Configuration
+  web:
+    locale: en
+    locale-resolver: accept_header
+  
+  # Message source configuration
+  messages:
+    basename: messages
+    encoding: UTF-8
+    cache-duration: 3600
+    fallback-to-system-locale: true
+    use-code-as-default-message: false
+  
+  # JPA Configuration (common settings)
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQLDialect
+        format_sql: true
+  
+  # Flyway Configuration
+  flyway:
+    enabled: true
+    baseline-on-migrate: true
+    locations: classpath:db/migration
+
+# Server Configuration
+server:
+  port: 8080

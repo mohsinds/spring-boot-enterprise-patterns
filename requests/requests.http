@@ -1,0 +1,23 @@
+
+### Process payment (credit card)
+POST http://localhost:8080/api/payments/process
+Content-Type: application/json
+
+{
+  "paymentMethod": "CREDIT_CARD",
+  "amount": 120.50,
+  "cardNumber": "4111111111111111",
+  "cardHolderName": "Mohsin Rasheed",
+  "expiryDate": "12/28",
+  "cvv": "123"
+}
+
+### Process payment (paypal)
+POST http://localhost:8080/api/payments/process
+Content-Type: application/json
+
+{
+  "paymentMethod": "PAYPAL",
+  "amount": 50,
+  "email": "test@example.com"
+}
